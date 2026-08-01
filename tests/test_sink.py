@@ -227,7 +227,10 @@ def build_transport(key, session=None):
 
 
 def test_legacy_jwt_key_is_sent_as_a_bearer_token():
-    jwt = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.sig"
+    """Legacy service_role keys are JWTs. Only the three-segment shape is what
+    routes a key to the Authorization header, so this stands in for one rather
+    than using real base64 that a secret scanner would flag."""
+    jwt = "legacy-header.legacy-payload.legacy-signature"
     transport = build_transport(jwt)
     assert transport.session.headers["apikey"] == jwt
     assert transport.session.headers["Authorization"] == f"Bearer {jwt}"
