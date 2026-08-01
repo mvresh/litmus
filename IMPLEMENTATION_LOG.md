@@ -310,8 +310,8 @@ key carries the same privileges as the `anon` role, so the existing
 `for select to anon` policies are correct unchanged.
 
 **Docs updated.** `config.js`, `.env.example` and the README now name both the new
-and legacy keys. `config.js` and `.env.example` have the project URL pre-filled
-(`gvcyqxcgtifocdnqthsv`), derived from the project ref.
+and legacy keys. `config.js` carries the real project URL because the dashboard
+needs it in the browser; `.env.example` keeps a placeholder.
 
 **Tests.** 45 passing, up from 39. Six new: publishable-key refusal, new-key
 precedence, bearer-header behaviour for both key formats, Prefer/params per call
@@ -324,8 +324,7 @@ offline demo output is still byte-identical.
 
 ## Session 4 — deployed
 
-Live at **https://litmus-dashboard.pages.dev** (project `litmus-dashboard`,
-account `c004c0e8…`).
+Live at **https://litmus-dashboard.pages.dev** (Pages project `litmus-dashboard`).
 
 ### What happened
 
@@ -337,10 +336,10 @@ account `c004c0e8…`).
 
 ### Two snags, both fixed
 
-- **`cmd` trailing space.** `set CLOUDFLARE_ACCOUNT_ID=c004… && …` captured the
+- **`cmd` trailing space.** `set CLOUDFLARE_ACCOUNT_ID=<id> && …` captured the
   space before `&&` into the value, so the API call went to
-  `/accounts/c004… /pages/projects` and 404'd with `code: 7003`. Quoting the
-  assignment (`set "VAR=value"`) fixes it. Documented in the README.
+  `/accounts/<id> /pages/projects` and 404'd with `code: 7003`. Quoting the
+  assignment (`set "VAR=value"`) fixes it. Documented in docs/DASHBOARD.md.
 - **`account_id` is Workers-only.** Pages rejects it in `wrangler.toml` with
   "Configuration file for Pages projects does not support account_id". Removed;
   the account now travels in `CLOUDFLARE_ACCOUNT_ID`.
