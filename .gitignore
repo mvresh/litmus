@@ -1,0 +1,24 @@
+# Credentials. .env holds the Supabase secret key; nothing here may be committed.
+.env
+.env.*
+!.env.example
+.dev.vars
+*.key
+*.pem
+*.pfx
+*.p12
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+node_modules/
+.wrangler/
+
+litmus_run.jsonl
+*.jsonl
+*.log

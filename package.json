@@ -1,0 +1,13 @@
+{
+  "name": "litmus-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static realtime dashboard for the Litmus containment gate. No build step - dashboard/ deploys as-is.",
+  "scripts": {
+    "dev": "wrangler pages dev dashboard",
+    "deploy": "wrangler pages deploy dashboard --project-name litmus-dashboard"
+  },
+  "devDependencies": {
+    "wrangler": "^4.118.0"
+  }
+}

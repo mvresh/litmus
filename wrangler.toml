@@ -1,0 +1,22 @@
+# Cloudflare Pages config for the Litmus dashboard.
+#
+# The dashboard is a static folder - no build step, no bundler. Pages serves
+# dashboard/ exactly as it is on disk.
+#
+# Deploy is manual and is NOT run by any tooling in this repo. See
+# docs/DASHBOARD.md for the exact commands.
+#
+# If you pick a different Pages project name, change `name` here to match the
+# --project-name you deploy with.
+
+name = "litmus-dashboard"
+compatibility_date = "2026-08-01"
+pages_build_output_dir = "dashboard"
+
+# Note: Pages projects reject `account_id` in this file (Workers-only field).
+# With access to more than one account, set the target in the environment:
+#
+#   CLOUDFLARE_ACCOUNT_ID=<your-account-id>
+#
+# An account ID is an identifier rather than a secret, but it doesn't belong in
+# a public repo either.

@@ -1,0 +1,11 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# The page talks to two origins: esm.sh (the Supabase JS client) and your own
+# Supabase project. Once you know your project ref you can lock that down by
+# adding a CSP here - replace YOUR-PROJECT-REF and uncomment:
+#
+#   Content-Security-Policy: default-src 'self'; script-src 'self' https://esm.sh; style-src 'self' 'unsafe-inline'; connect-src 'self' https://esm.sh https://YOUR-PROJECT-REF.supabase.co wss://YOUR-PROJECT-REF.supabase.co
